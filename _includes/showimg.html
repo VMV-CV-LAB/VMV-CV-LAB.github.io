@@ -1,103 +1,49 @@
-<div style="position: relative; text-align: center; margin: auto; height: 100%; display: flex; flex-direction: column; justify-content: center;">
-    <div style="text-align: center; margin: auto; height: 100%; display: flex; flex-direction: column; justify-content: center;">
-      <img id="imageDisplay" src="{{ site.url }}{{ site.baseurl }}/images/homepageimg/image13.jpg" alt="Image" style="height: 100%; max-height: 800px; width: 100%; object-fit: contain; border-radius: 12px; transition: transform 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
-       <!-- 图片标题 -->
-      <h3 id="imageTitle" style="margin-top: 10px; font-size: 30px; font-weight: bold; color: black;">
-        轰趴团建
-      </h3>
-      
-      <!-- 左右箭头按钮 -->
-      <button onclick="changeImage(-1)" style="position: absolute; top: 50%; left: 10px; background-color: rgba(0,0,0,0.5); color: white; border: none; padding: 10px; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 16px;">
-        &#10094;
-      </button>
-      <button onclick="changeImage(1)" style="position: absolute; top: 50%; right: 10px; background-color: rgba(0,0,0,0.5); color: white; border: none; padding: 10px; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 16px;">
-        &#10095;
-      </button>
-    </div>
-    </div>
-    <script>
-      let currentImage = 13;
-      const totalImages = 13;
-    
-      const titles = [
-        "团建露营合影",
-        "学校图书馆前合影",
-        "8.20聚餐合影",
-        "组员生日合影",
-        "中国海大100周年校庆合影",
-        "实验室聚餐合影",
-        "2023级研究生合影",
-        "2024级研究生合影",
-        "2025级研究生合影",
-        "CSIG合影",
-        "实验室聚餐合影",
-        "23级硕士毕业合影",
-        "轰趴团建"
-      ];
-    
-      function changeImage(direction) {
-        currentImage += direction;
-        if (currentImage > totalImages) currentImage = 1;
-        if (currentImage < 1) currentImage = totalImages;
-        document.getElementById('imageDisplay').src = `{{ site.url }}{{ site.baseurl }}/images/homepageimg/image${currentImage}.jpg`;
-        document.getElementById('imageTitle').innerText = titles[currentImage - 1];
-      }
-      
-      // 添加自动轮播功能
-      setInterval(function() {
-        changeImage(1);
-      }, 5000); // 每5秒自动切换
-    </script>
-    
-    <style>
-      /* 图片悬停放大效果 */
-      #imageDisplay:hover {
-        transform: scale(1.05);
-        cursor: pointer;
-      }
-      
-      /* 响应式设计优化 */
-      @media (max-width: 768px) {
-        #imageDisplay {
-          height: 100% !important;
-          max-height: 350px !important; /* 增加手机端图片高度 */
-          width: 100% !important;
-          object-fit: contain;
-          border-radius: 10px;
-          box-shadow: 0 3px 10px rgba(0,0,0,0.15);
-        }
-        
-        #imageTitle {
-          font-size: 15px !important;
-          margin-top: 10px !important;
-        }
-        
-        button {
-          width: 40px !important;
-          height: 40px !important;
-          font-size: 16px !important;
-          padding: 10px !important;
-        }
-      }
-      
-      @media (max-width: 480px) {
-        #imageDisplay {
-          height: 100% !important;
-          max-height: 280px !important; /* 增加小屏手机图片高度 */
-          border-radius: 8px;
-          box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-        
-        #imageTitle {
-          font-size: 13px !important;
-          margin-top: 8px !important;
-        }
-        
-        button {
-          width: 35px !important;
-          height: 35px !important;
-          font-size: 14px !important;
-          padding: 8px !important;
-        }
-      }
-    </style>
+{% assign base = site.url | append: site.baseurl %}
+<figure class="photo-carousel" id="homeCarousel">
+  <div class="photo-frame">
+    <img id="imageDisplay" src="{{ base }}/images/homepageimg/image13.jpg" alt="轰趴团建" fetchpriority="high" decoding="async">
+    <button type="button" class="pc-btn pc-prev" data-dir="-1" aria-label="上一张">&#10094;</button>
+    <button type="button" class="pc-btn pc-next" data-dir="1" aria-label="下一张">&#10095;</button>
+  </div>
+  <figcaption><span id="imageTitle">轰趴团建</span><span class="pc-count" id="imageCount">13 / 13</span></figcaption>
+</figure>
+<script>
+  (function () {
+    var titles = [
+      "团建露营合影", "学校图书馆前合影", "8.20聚餐合影", "组员生日合影",
+      "中国海大100周年校庆合影", "实验室聚餐合影", "2023级研究生合影", "2024级研究生合影",
+      "2025级研究生合影", "CSIG合影", "实验室聚餐合影", "23级硕士毕业合影", "轰趴团建"
+    ];
+    var paths = [
+      "{{ base }}/images/homepageimg/image1.jpg",
+      "{{ base }}/images/homepageimg/image2.jpg",
+      "{{ base }}/images/homepageimg/image3.jpg",
+      "{{ base }}/images/homepageimg/image4.jpg",
+      "{{ base }}/images/homepageimg/image5.jpg",
+      "{{ base }}/images/homepageimg/image6.jpg",
+      "{{ base }}/images/homepageimg/image7.jpg",
+      "{{ base }}/images/homepageimg/image8.jpg",
+      "{{ base }}/images/homepageimg/image9.jpg",
+      "{{ base }}/images/homepageimg/image10.jpg",
+      "{{ base }}/images/homepageimg/image11.jpg",
+      "{{ base }}/images/团建/2023级毕业/image1.jpg",
+      "{{ base }}/images/homepageimg/image13.jpg"
+    ];
+    var i = paths.length - 1;
+    var root = document.getElementById('homeCarousel');
+    var img = document.getElementById('imageDisplay');
+    var title = document.getElementById('imageTitle');
+    var count = document.getElementById('imageCount');
+    function show(dir) {
+      i = (i + dir + paths.length) % paths.length;
+      img.src = paths[i];
+      img.alt = titles[i];
+      title.textContent = titles[i];
+      count.textContent = (i + 1) + ' / ' + paths.length;
+      new Image().src = paths[(i + 1) % paths.length];
+    }
+    root.querySelectorAll('.pc-btn').forEach(function (b) {
+      b.addEventListener('click', function () { show(parseInt(b.getAttribute('data-dir'), 10)); });
+    });
+  })();
+</script>

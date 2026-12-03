@@ -6,187 +6,9 @@ sitemap: false
 permalink: /join.html
 ---
 
-# <span style="color:red">参与学术活动</span>
+# 参加学术活动
 
 ---
-
-<html lang="zh">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>学术活动介绍</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-      margin: 20px;
-    }
-    .activity-container {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: 30px;
-    }
-    .activity-title {
-      font-size: 1.5em;
-      font-weight: bold;
-      color: #007bff;
-      margin-bottom: 10px;
-    }
-    .activity-photo {
-      max-width: 1000px; /* 增加最大宽度 */
-      height: auto;
-      margin-bottom: 20px;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-      transition: transform 0.3s ease;
-    }
-    .activity-photo:hover {
-      transform: scale(1.02);
-    }
-    .activity-description {
-      font-size: 1em;
-      text-align: center;
-      width: 80%;
-      max-width: 800px;
-      margin-bottom: 20px;
-    }
-    .activity-details {
-      font-size: 0.9em;
-      color: #555;
-      text-align: center;
-    }
-  </style>
-</head>
-<body>
-
-<!-- 轮播图样式 -->
-<style>
-    .carousel-container {
-        position: relative;
-        text-align: center;
-        margin: 25px auto;
-        max-width: 1200px; /* 增加最大宽度 */
-        border-radius: 15px;
-        overflow: hidden;
-        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
-    }
-
-    .carousel-container img {
-        width: 100%;
-        height: auto; /* 改为auto，让图片完整显示 */
-        max-height: 600px; /* 设置最大高度 */
-        object-fit: contain; /* 改为contain，完整显示图片 */
-        border-radius: 15px;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    }
-
-    .carousel-btn {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        background-color: rgba(0, 0, 0, 0.6);
-        color: white;
-        border: none;
-        padding: 15px 20px;
-        cursor: pointer;
-        font-size: 28px;
-        border-radius: 50%;
-        width: 50px;
-        height: 50px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: all 0.3s ease;
-    }
-
-    .carousel-btn.left {
-        left: 20px;
-    }
-
-    .carousel-btn.right {
-        right: 20px;
-    }
-
-    .carousel-btn:hover {
-        background-color: rgba(0, 0, 0, 0.8);
-        transform: translateY(-50%) scale(1.1);
-    }
-    
-    /* 手机端自适应优化 */
-    @media (max-width: 768px) {
-        body {
-            margin: 10px;
-        }
-        .activity-container {
-            margin-bottom: 30px;
-            padding: 15px;
-        }
-        .activity-title {
-            font-size: 1.4em;
-            margin-bottom: 12px;
-        }
-        .activity-photo {
-            max-width: 100%;
-            border-radius: 8px;
-        }
-        .activity-description {
-            font-size: 1em;
-            line-height: 1.6;
-        }
-        .activity-details {
-            font-size: 0.9em;
-            padding: 12px;
-        }
-        .carousel-container {
-            margin: 20px auto;
-            max-width: 100%;
-        }
-        .carousel-container img {
-            max-height: 400px;
-        }
-        .carousel-btn {
-            width: 40px;
-            height: 40px;
-            font-size: 20px;
-            padding: 10px;
-        }
-        .carousel-btn.left {
-            left: 10px;
-        }
-        .carousel-btn.right {
-            right: 10px;
-        }
-    }
-    
-    @media (max-width: 480px) {
-        .activity-container {
-            padding: 10px;
-            margin-bottom: 25px;
-        }
-        .activity-title {
-            font-size: 1.2em;
-        }
-        .activity-photo {
-            border-radius: 6px;
-        }
-        .carousel-container img {
-            max-height: 300px;
-        }
-        .carousel-btn {
-            width: 35px;
-            height: 35px;
-            font-size: 16px;
-            padding: 8px;
-        }
-        .carousel-btn.left {
-            left: 5px;
-        }
-        .carousel-btn.right {
-            right: 5px;
-        }
-    }
-</style>
 
 <script>
     const imagesAI = [
@@ -248,14 +70,14 @@ permalink: /join.html
 
 
 
-<div class="activity-container">
+<div class="activity-container" markdown="0">
     <div class="activity-title">第五届多媒体与人工智能安全学术研讨会</div>
     <div class="activity-details">
       <strong>时间：</strong>2026年04月24日-26日<br>
       <strong>地点：</strong>安徽省黄山市香茗国际酒店<br>
       <strong>主办方：</strong>安徽省人工智能学会、隐者联盟
     </div>
-    <img class="activity-photo" src="{{ site.url }}{{ site.baseurl }}/images/xueshupic/2026-4-24.jpg" alt="活动合影">
+    <img class="activity-photo" src="{{ site.url }}{{ site.baseurl }}/images/xueshupic/2026-4-24.jpg" alt="活动合影" loading="lazy" decoding="async">
     <div class="activity-description">
         本次研讨会汇聚多媒体与人工智能安全领域国内外高校、科研院所及行业企业的顶尖专家与优秀学者开展主旨分享，
         深度剖析领域前沿技术、研究难点与产业发展热点。会议同步设置学术高峰论坛、前沿技术专题研讨、科研成果交流、青年学者
@@ -268,14 +90,14 @@ permalink: /join.html
 
 
 
-<div class="activity-container">
+<div class="activity-container" markdown="0">
     <div class="activity-title">中国多媒体大会(ChinaMM )2024 </div>
     <div class="activity-details">
       <strong>时间：</strong>2024年07月24日<br>
       <strong>地点：</strong>宁夏回族自治区银川市<br>
       <strong>主办方：</strong>中国图象图形学学会（CSIG）、中国计算机学会（CCF）
     </div>
-    <img class="activity-photo" src="{{ site.url }}{{ site.baseurl }}/images/xueshupic/2024-7-24(2).jpg" alt="活动合影">
+    <img class="activity-photo" src="{{ site.url }}{{ site.baseurl }}/images/xueshupic/2024-7-24(2).jpg" alt="活动合影" loading="lazy" decoding="async">
     <div class="activity-description">
         本次会议邀请了本领域国内外学术界和企业界的顶尖专家与学者做主题报告，分享最新的前沿技术与产业热点。会议期间，还将组织学术高峰论坛、前沿技术专题论坛、顶会顶刊论文分享论坛、多媒体智能计算讲习班、企业论坛等多角度、多层次的丰富活动，为参会者提供丰富技术盛宴，全方位地扩大交流范畴，创新交流形式，增强交流实效。
         中国海洋大学蔡青教授已成功通过2024年CCF多媒体执行委员会申请。
@@ -286,47 +108,47 @@ permalink: /join.html
 
 
 
-<div class="activity-container">
+<div class="activity-container" markdown="0">
     <div class="activity-title">第七届中国模式识别与计算机视觉大会（PRCV2024）</div>
     <div class="activity-details">
       <strong>时间：</strong>2024年10月18日<br>
       <strong>地点：</strong>新疆乌鲁木齐<br>
       <strong>主办方：</strong>中国自动化学会（CAA）、中国图象图形学学会（CSIG）、中国人工智能学会（CAAI）和中国计算机学会（CCF）联合主办
     </div>
-    <img class="activity-photo" src="{{ site.url }}{{ site.baseurl }}/images/xueshupic/2023-10-18.jpg" alt="活动合影">
+    <img class="activity-photo" src="{{ site.url }}{{ site.baseurl }}/images/xueshupic/2023-10-18.jpg" alt="活动合影" loading="lazy" decoding="async">
     <div class="activity-description">
         本次大会聚焦于模式识别与计算机视觉领域所面临的新挑战、新问题和新发展方向，旨在展示我国在该领域的最新研究进展。大会为科研院所和科技企业的研究、开发及应用相关人员搭建了一个重要的交流平台。
         中国海洋大学蔡青教授参与2024年PRCV并入选CCF-CV专委会。
     </div>
 
   </div>
-<div class="activity-container">
+<div class="activity-container" markdown="0">
     <div class="activity-title">人工智能前沿论坛・第二期</div>
     <div class="activity-details">
       <strong>时间：</strong>2024年09月27日<br>
       <strong>地点：</strong>中国科学技术大学高新校区<br>
       <strong>主办方：</strong>脑启发智能感知与认知教育部重点实验室
     </div>
-    <img class="activity-photo" src="{{ site.url }}{{ site.baseurl }}/images/xueshupic/2024-9-27.jpg" alt="活动合影">
+    <img class="activity-photo" src="{{ site.url }}{{ site.baseurl }}/images/xueshupic/2024-9-27.jpg" alt="活动合影" loading="lazy" decoding="async">
     <div class="activity-description">
         本次论坛邀请了中国科学院信息工程研究所李凤华研究员、华南理工大学金连文教授、国防科技大学徐昕教授、西安交通大学陈霸东教授、北京理工大学邬霞教授、南京大学智能科学与技术学院党委书记兼执行院长高阳教授、电子科技大学李宏亮教授、山西大学大数据科学与产业研究院院长钱宇华教授、天津大学郝建业副教授、华南理工大学计算机学院院长陈俊龙教授，一共10位人工智能领域专家。中国科学技术大学党委常委、副校长吴枫教授，脑启发智能感知与认知教育部重点实验室副主任王杰教授，中国科学技术大学大数据学院副院长何向南教授，中国科学技术大学谢洪涛教授、张天柱教授等出席会议，此外现场来宾还有来自中国科学技术大学、南京大学、合肥工业大学、安徽大学等高校师生及科研院所学者专家，参会人次共计300余人。
     </div>
     
   </div>
-<div class="activity-container">
+<div class="activity-container" markdown="0">
     <div class="activity-title">人工智能前沿论坛・第一期</div>
     <div class="activity-details">
       <strong>时间：</strong>2024年08月30日<br>
       <strong>地点：</strong>合肥<br>
       <strong>主办方：</strong>脑启发智能感知与认知教育部重点实验室
     </div>
-    <img class="activity-photo" src="{{ site.url }}{{ site.baseurl }}/images/xueshupic/2024-8-30.png" alt="活动合影">
+    <img class="activity-photo" src="{{ site.url }}{{ site.baseurl }}/images/xueshupic/2024-8-30.png" alt="活动合影" loading="lazy" decoding="async">
     <div class="activity-description">
         本次论坛邀请了同济大学苗夺谦教授、北京交通大学人工智能研究院院长于剑教授、浙江大学计算机学院副院长杨易教授、南京航天航空大学人工智能学院院长张道强教授、东南大学研究生院常务副院长耿新教授、武汉大学计算机学院院长杜博教授在内的六位人工智能领域专家，中国科学技术大学党委常委、副校长吴枫教授，脑启发智能感知与认知教育部重点实验室副主任王杰教授，中国科学技术大学大数据学院副院长何向南教授出席会议，此外现场来宾还有来自中国科学技术大学、合肥工业大学、安徽大学等高校师生及科研院所专家学者，参会人员共计200余人。
     </div>
     
   </div>
-<div class="activity-container">
+<div class="activity-container" markdown="0">
     <div class="activity-title">献礼校庆十周年——AI+Science智启未来院士高峰论坛</div>
     <div class="activity-details">
         <strong>时间：</strong>2024年01月27日<br>
@@ -336,9 +158,9 @@ permalink: /join.html
 
     <!-- 轮播图容器 -->
     <div class="carousel-container">
-        <button class="carousel-btn left" onclick="changeImageAI(-1)">&#10094;</button>
-        <img id="imageDisplayAI" src="{{ site.url }}{{ site.baseurl }}/images/xueshupic/2024-1-27.jpg" alt="活动合影">
-        <button class="carousel-btn right" onclick="changeImageAI(1)">&#10095;</button>
+        <button type="button" class="carousel-btn left" onclick="changeImageAI(-1)" aria-label="上一张">&#10094;</button>
+        <img id="imageDisplayAI" src="{{ site.url }}{{ site.baseurl }}/images/xueshupic/2024-1-27.jpg" alt="活动合影" loading="lazy" decoding="async">
+        <button type="button" class="carousel-btn right" onclick="changeImageAI(1)" aria-label="下一张">&#10095;</button>
     </div>
 
     <div class="activity-description">
@@ -347,7 +169,7 @@ permalink: /join.html
 </div>
 
 
-<div class="activity-container">
+<div class="activity-container" markdown="0">
     <div class="activity-title">第四届泰山智能产业创新发展大会———元宇宙与创新成果论坛</div>
     <div class="activity-details">
         <strong>时间：</strong>2023年12月15日<br>
@@ -357,9 +179,9 @@ permalink: /join.html
 
     <!-- 轮播图容器 -->
     <div class="carousel-container">
-        <button class="carousel-btn left" onclick="changeImageMeta(-1)">&#10094;</button>
-        <img id="imageDisplayMeta" src="{{ site.url }}{{ site.baseurl }}/images/xueshupic/2023-12-15.jpg" alt="活动合影">
-        <button class="carousel-btn right" onclick="changeImageMeta(1)">&#10095;</button>
+        <button type="button" class="carousel-btn left" onclick="changeImageMeta(-1)" aria-label="上一张">&#10094;</button>
+        <img id="imageDisplayMeta" src="{{ site.url }}{{ site.baseurl }}/images/xueshupic/2023-12-15.jpg" alt="活动合影" loading="lazy" decoding="async">
+        <button type="button" class="carousel-btn right" onclick="changeImageMeta(1)" aria-label="下一张">&#10095;</button>
     </div>
 
     <div class="activity-description">
@@ -367,6 +189,15 @@ permalink: /join.html
     </div>
 </div>
 
-
-</body>
-</html>
+<script>
+    const imagesMeta = [
+        "{{ site.url }}{{ site.baseurl }}/images/xueshupic/2023-12-15.jpg",
+        "{{ site.url }}{{ site.baseurl }}/images/xueshupic/2023-12-15_2.jpg"
+    ];
+    let currentIndexMeta = 0;
+    function changeImageMeta(direction) {
+        currentIndexMeta = (currentIndexMeta + direction + imagesMeta.length) % imagesMeta.length;
+        const el = document.getElementById("imageDisplayMeta");
+        if (el) el.src = imagesMeta[currentIndexMeta];
+    }
+</script>

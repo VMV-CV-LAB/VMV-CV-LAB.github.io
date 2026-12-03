@@ -1,274 +1,83 @@
 ---
 layout: default
 ---
+{% assign base = site.url | append: site.baseurl %}
 
-<!-- 英雄区域 - 图片展示和介绍 -->
-
-<div class="hero-section">
-  <div class="row">
-    <div class="col-sm-7">
-      <div class="image-container">
-        {% include showimg.html %}
-      </div>
-    </div>
-    <div class="col-sm-5">
-      <div class="intro-container">
-        {% include intro.html %}
-      </div>
-    </div>
+<div class="hero-band">
+<section class="wrap home-hero">
+  <div class="home-intro">
+    {% include intro.html %}
   </div>
+  <div class="home-photo">
+    {% include showimg.html %}
+  </div>
+</section>
 </div>
 
-
-
-<!-- 研究方向 -->
-<div class="research-section">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">
-            <span class="section-icon-inline">🎯</span>
-            研究方向
-            <span class="section-description-inline" style="margin-left: 18px;font-size: 25px;">
-              探索计算机视觉的前沿技术，推动人工智能发展
-            </span>
-          </h2>
-    </div>
-
-    <div class="research-grid">
-      <div class="research-item">
-        <div class="research-image">
-          <img src="{{ site.url }}{{ site.baseurl }}/images/respic/yixue-base.png" alt="医工交叉" />
-          <div class="image-overlay">
-            <div class="overlay-icon">🏥</div>
-          </div>
-        </div>
-        <div class="research-content">
-          <h3 style="font-size: 35px;">医工交叉</h3>
-          <p style="font-size: 25px;">围绕深度学习在医学领域的应用开展研究，重点包括多模态疾病辅助诊断（涵盖抑郁症、阿尔茨海默病等脑部疾病及脊柱相关疾病）、超声报告生成、联邦学习以及血雾去除等方向。</p>
-          <div class="research-tags">
-            <span class="tag" style="font-size: 16px;">图像识别</span>
-            <span class="tag" style="font-size: 16px;">目标检测</span>
-            <span class="tag" style="font-size: 16px;">视频分析</span>
-          </div>
-        </div>
+<section class="wrap section">
+  <h2 class="section-title"><span class="st-idx">01</span>研究方向<span class="st-en">Research</span></h2>
+  <div class="research-grid">
+    <article class="research-item">
+      <img src="{{ base }}/images/respic/yixue-base.png" alt="医工交叉" loading="lazy" decoding="async">
+      <div class="research-body">
+        <h3>医工交叉</h3>
+        <p>围绕深度学习在医学领域的应用开展研究，重点包括多模态疾病辅助诊断（涵盖抑郁症、阿尔茨海默病等脑部疾病及脊柱相关疾病）、超声报告生成、联邦学习以及血雾去除等方向。</p>
+        <p class="tags"><span>图像识别</span><span>目标检测</span><span>视频分析</span></p>
       </div>
-      
-      <div class="research-item">
-        <div class="research-image">
-          <img src="{{ site.url }}{{ site.baseurl }}/images/respic/naoji-base.png" alt="脑机接口" />
-          <div class="image-overlay">
-            <div class="overlay-icon">🔮</div>
-          </div>
-        </div>
-        <div class="research-content">
-          <h3 style="font-size: 35px;">脑机接口</h3>
-          <p style="font-size: 25px;">聚焦脑机接口，围绕神经信号采集、脑电意图解码与临床辅助诊疗，构建脑机间信息通路。结合人工智能、多模态感知与闭环反馈，提升临床评估能力，服务于神经康复与智能诊疗。</p>
-          <div class="research-tags">
-            <span class="tag" style="font-size: 16px;">神经信号采集</span>
-            <span class="tag" style="font-size: 16px;">神经意图解码</span>
-            <span class="tag" style="font-size: 16px;">临床诊疗</span>
-          </div>
-        </div>
+    </article>
+    <article class="research-item">
+      <img src="{{ base }}/images/respic/naoji-base.png" alt="脑机接口" loading="lazy" decoding="async">
+      <div class="research-body">
+        <h3>脑机接口</h3>
+        <p>聚焦脑机接口，围绕神经信号采集、脑电意图解码与临床辅助诊疗，构建脑机间信息通路。结合人工智能、多模态感知与闭环反馈，提升临床评估能力，服务于神经康复与智能诊疗。</p>
+        <p class="tags"><span>神经信号采集</span><span>神经意图解码</span><span>临床诊疗</span></p>
       </div>
-
-      <div class="research-item">
-        <div class="research-image">
-          <img src="{{ site.url }}{{ site.baseurl }}/images/respic/jushenzhineng-base.jpg" alt="具身智能" />
-          <div class="image-overlay">
-            <div class="overlay-icon">🤖</div>
-          </div>
-        </div>
-        <div class="research-content">
-          <h3 style="font-size: 35px;">具身智能</h3>
-          <p style="font-size: 25px;">围绕视觉-语言-动作（VLA）模型开展研究，构建感知—决策—执行一体化的智能体框架，实现对超声场景的自主理解与交互控制，进而完成超声标准切面的自动化扫查。</p>
-          <div class="research-tags">
-            <span class="tag" style="font-size: 16px;">多模态理解</span>
-            <span class="tag" style="font-size: 16px;">智能交互</span>
-            <span class="tag" style="font-size: 16px;">具身学习</span>
-          </div>
-        </div>
+    </article>
+    <article class="research-item">
+      <img src="{{ base }}/images/respic/jushenzhineng-base.jpg" alt="具身智能" loading="lazy" decoding="async">
+      <div class="research-body">
+        <h3>具身智能</h3>
+        <p>围绕视觉-语言-动作（VLA）模型开展研究，构建感知—决策—执行一体化的智能体框架，实现对超声场景的自主理解与交互控制，进而完成超声标准切面的自动化扫查。</p>
+        <p class="tags"><span>多模态理解</span><span>智能交互</span><span>具身学习</span></p>
       </div>
-    </div>
+    </article>
   </div>
-</div>
+</section>
 
-
-
-
-<!-- 内容区域 -->
-<style>
-@media (orientation: portrait), (max-width: 1600px) {
-  html,
-  body {
-    max-width: 100%;
-    overflow-x: hidden;
-  }
-
-  .research-section {
-    box-sizing: border-box !important;
-    width: min(98.5vw, 1280px) !important;
-    max-width: min(98.5vw, 1280px) !important;
-    margin: 40px auto !important;
-    padding: 32px 8px !important;
-    border-radius: 24px !important;
-    overflow: hidden !important;
-  }
-
-  .research-section .container {
-    box-sizing: border-box !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 auto !important;
-    padding: 0 !important;
-  }
-
-  .research-section .section-header {
-    width: 100% !important;
-    margin: 0 auto 20px !important;
-    text-align: center !important;
-  }
-
-  .research-section .section-title {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    justify-content: center !important;
-    align-items: center !important;
-    gap: 8px 12px !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 auto !important;
-    font-size: 25px !important;
-    line-height: 1.25 !important;
-    text-align: center !important;
-  }
-
-  .research-section .section-description-inline {
-    display: block !important;
-    flex: 0 0 100% !important;
-    margin: 8px 0 0 !important;
-    font-size: 18px !important;
-    line-height: 1.45 !important;
-    text-align: center !important;
-  }
-
-  .research-section .research-grid {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    align-items: stretch !important;
-    justify-content: center !important;
-    gap: 10px !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 24px auto 0 !important;
-    overflow: hidden !important;
-  }
-
-  .research-section .research-item {
-    box-sizing: border-box !important;
-    display: block !important;
-    width: 100% !important;
-    max-width: none !important;
-    min-width: 0 !important;
-    margin: 0 auto !important;
-    transform: none !important;
-  }
-
-  .research-section .research-image {
-    height: 165px !important;
-  }
-
-  .research-section .research-content {
-    padding: 18px 14px !important;
-  }
-
-  .research-section .research-content h3,
-  .research-section .research-content h3[style] {
-    justify-content: center !important;
-    font-size: 24px !important;
-    line-height: 1.25 !important;
-    text-align: center !important;
-  }
-
-  .research-section .research-content p,
-  .research-section .research-content p[style] {
-    font-size: 15px !important;
-    line-height: 1.65 !important;
-  }
-
-  .research-section .research-tags {
-    gap: 8px !important;
-  }
-
-  .research-section .tag,
-  .research-section .tag[style] {
-    padding: 6px 12px !important;
-    font-size: 12px !important;
-  }
-}
-</style>
-
-<div class="content-section">
-
-  <div class="row">
-    <div class="col-sm-6">
-      <div class="content-card home-pub-card">
-        <div class="card-header">
-          <h3><i class="fas fa-book-open"></i> 最新发表</h3>
-        </div>
-        <div class="card-body">
-          {% include homepub.html %}
-        </div>
-      </div>
-    </div>
-    <div class="col-sm-6">
-      <div class="content-card news-card">
-        <div class="card-header">
-          <h3><i class="fas fa-newspaper"></i> 实验室动态</h3>
-        </div>
-        <div class="card-body">
-          {% include news.html %}
-        </div>
-      </div>
-    </div>
+<section class="wrap section home-lists">
+  <div class="home-col">
+    <h2 class="section-title"><span class="st-idx">02</span>最新发表<span class="st-en">Publications</span><small>* 通讯作者　# 共同一作</small></h2>
+    {% include homepub.html %}
   </div>
-
-</div>
-
-<!-- 特色区域 -->
-<div class="features-section">
-  <div class="row">
-    <div class="col-sm-4">
-      <a href="{{ site.url }}{{ site.baseurl }}/research/" class="feature-link">
-        <div class="feature-item">
-          <div class="feature-icon">
-            <span class="icon-symbol">🔬</span>
-          </div>
-          <h4>前沿研究</h4>
-          <p>专注于计算机视觉与人工智能交叉领域研究</p>
-        </div>
-      </a>
-    </div>
-    <div class="col-sm-4">
-      <a href="{{ site.url }}{{ site.baseurl }}/team/" class="feature-link">
-        <div class="feature-item">
-          <div class="feature-icon">
-            <span class="icon-symbol">👥</span>
-          </div>
-          <h4>优秀团队</h4>
-          <p>汇聚国内外顶尖人才，打造超一流研究团队</p>
-        </div>
-      </a>
-    </div>
-    <div class="col-sm-4">
-      <a href="{{ site.url }}{{ site.baseurl }}/activity/" class="feature-link">
-        <div class="feature-item">
-          <div class="feature-icon">
-            <span class="icon-symbol">🌍</span>
-          </div>
-          <h4>国际视野</h4>
-          <p>与全球顶尖实验室与优秀学者建立合作关系</p>
-        </div>
-      </a>
-    </div>
+  <div class="home-col">
+    <h2 class="section-title"><span class="st-idx">03</span>实验室动态<span class="st-en">News</span></h2>
+    {% include news.html %}
   </div>
-</div>
+</section>
+
+<section class="wrap section features">
+  <a class="feature" href="{{ base }}/research/">
+    <span class="feature-icon"><i class="fas fa-flask"></i></span>
+    <span class="feature-text">
+      <h4>前沿研究</h4>
+      <p>专注于计算机视觉与人工智能交叉领域研究</p>
+    </span>
+    <span class="feature-go">→</span>
+  </a>
+  <a class="feature" href="{{ base }}/team/">
+    <span class="feature-icon"><i class="fas fa-users"></i></span>
+    <span class="feature-text">
+      <h4>优秀团队</h4>
+      <p>汇聚国内外顶尖人才，打造超一流研究团队</p>
+    </span>
+    <span class="feature-go">→</span>
+  </a>
+  <a class="feature" href="{{ base }}/activity.html">
+    <span class="feature-icon"><i class="fas fa-globe"></i></span>
+    <span class="feature-text">
+      <h4>国际视野</h4>
+      <p>与全球顶尖实验室与优秀学者建立合作关系</p>
+    </span>
+    <span class="feature-go">→</span>
+  </a>
+</section>

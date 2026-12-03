@@ -1,4 +1,5 @@
 _site/
+docs/
 *-cache/
 .DS_Store
 Gemfile.lock

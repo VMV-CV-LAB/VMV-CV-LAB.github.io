@@ -1,13 +1,51 @@
 <head>
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<!--<meta name="viewport" content="width=device-width, initial-scale=1">-->
-	<meta name="viewport" content="width=980">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>{% if page.title %}{{ page.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
 	<meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
+	<script>
+	/* Image loading placeholder: runs before any stylesheet so it marks each <img> as the parser
+	   inserts it (before first paint). Shimmer until fully loaded, then show. Re-applies when a
+	   carousel swaps src. alt is parked in data-alt while loading so Chrome doesn't draw alt text. */
+	(function () {
+	  var SEL = 'main img, footer img';
+	  function restore(img) {
+	    img.classList.remove('img-loading');
+	    if (img.hasAttribute('data-alt')) { img.alt = img.getAttribute('data-alt'); img.removeAttribute('data-alt'); }
+	  }
+	  function done(e) { restore(e.target); }
+	  function fail(e) { restore(e.target); e.target.classList.add('img-error'); }
+	  function watch(img) {
+	    img.classList.remove('img-error');
+	    if (img.complete && img.naturalWidth > 0) { restore(img); return; }
+	    if (img.alt && !img.hasAttribute('data-alt')) { img.setAttribute('data-alt', img.alt); img.alt = ''; }
+	    img.classList.add('img-loading');
+	    if (!img._vmvWatched) {
+	      img._vmvWatched = true;
+	      img.addEventListener('load', done);
+	      img.addEventListener('error', fail);
+	    }
+	  }
+	  if (!('MutationObserver' in window) || !Element.prototype.matches) return;
+	  new MutationObserver(function (list) {
+	    list.forEach(function (m) {
+	      if (m.type === 'attributes') { if (m.target.matches(SEL)) watch(m.target); return; }
+	      m.addedNodes.forEach(function (n) {
+	        if (n.nodeType !== 1) return;
+	        if (n.matches(SEL)) watch(n);
+	        else if (n.querySelectorAll) n.querySelectorAll(SEL).forEach(watch);
+	      });
+	    });
+	  }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+	})();
+	</script>
 	<link rel="stylesheet" href="{{ "/css/main.css" | prepend: site.baseurl | prepend: site.url}}">
 	<link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
-	<link rel="shortcut icon" type ="image/x-icon" href="{{ site.url }}{{ site.baseurl }}/images/icon.ico">
+	<link rel="icon" type="image/svg+xml" href="{{ site.url }}{{ site.baseurl }}/images/favicon.svg">
+	<link rel="icon" type="image/png" sizes="32x32" href="{{ site.url }}{{ site.baseurl }}/images/favicon-32.png">
+	<link rel="icon" sizes="16x16 32x32 48x48" href="{{ site.url }}{{ site.baseurl }}/favicon.ico">
+	<link rel="apple-touch-icon" href="{{ site.url }}{{ site.baseurl }}/images/apple-touch-icon.png">
 	<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.13/css/all.css" integrity="sha384-DNOHZ68U8hZfKXOrtjWvjxusGo9WQnrNx2sqG0tfsghAvtVlRW3tvkXWZh58N9jp" crossorigin="anonymous">
 	<link rel="stylesheet" href="/css/academicons/css/academicons.css">
 

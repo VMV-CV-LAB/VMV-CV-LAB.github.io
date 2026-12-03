@@ -1,32 +1,28 @@
-<div class="navbar navbar-default navbar-fixed-top" role="navigation">
-  <div class="container-fluid">
-	<div class="navbar-header">
-	  <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse-1" aria-expanded="false">
-		<span class="sr-only">Toggle navigation</span>
-		<span class="icon-bar"></span>
-		<span class="icon-bar"></span>
-		<span class="icon-bar"></span>
-	  </button>
-	
-    <a class="navbar-brand" href="{{ site.url }}{{ site.baseurl }}/" style="padding-top: 6px;">
-		<!-- Frontier CrossVision Laboratory @ OUC -->
-		<img src="{{ site.url }}{{ site.baseurl }}/images/vmvlab_cw.png" alt="OUC-CV-LAB" width="100" height="75" class="d-inline-block align-text-top" style="margin: 0px; padding:0px;">
-	</a>
-	</div>
+{% assign base = site.url | append: site.baseurl %}
+{% assign u = page.url %}
+<nav class="navbar navbar-default navbar-fixed-top site-nav" role="navigation">
+  <div class="wrap">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse-1" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="{{ base }}/">
+        <img src="{{ base }}/images/vmvlab_logo_h.svg" alt="VMV Lab" width="187" height="30">
+      </a>
+    </div>
 
-	<div class="collapse navbar-collapse" id="navbar-collapse-1">
-	  <ul class="nav navbar-nav navbar-right">
-		<li><a href="{{ site.url }}{{ site.baseurl }}/" class="nav-link"><i class="fas fa-home" style="font-size: 2.5rem"></i> 主页</a></li>
-		<li><a href="{{ site.url }}{{ site.baseurl }}/team" class="nav-link"><i class="fas fa-users" style="font-size: 2.5rem"></i> 成员</a></li>
-
-		<li><a href="{{ site.url }}{{ site.baseurl }}/publications" class="nav-link"><i class="fas fa-book" style="font-size: 2.5rem"></i> 发表文章</a></li>
-		<!-- <li><a href="{{ site.url }}{{ site.baseurl }}/code">Code</a></li> -->
-		<li><a href="{{ site.url }}{{ site.baseurl }}/activity" class="nav-link"><i class="fas fa-flask" style="font-size: 2.5rem"></i> 学术活动</a></li>
-		<li><a href="{{ site.url }}{{ site.baseurl }}/tuanjian" class="nav-link"><i class="fas fa-calendar-alt" style="font-size: 2.5rem"></i> 团建活动</a></li>
-		<li><a href="{{ site.url }}{{ site.baseurl }}/contact" class="nav-link"><i class="fas fa-envelope" style="font-size: 2.5rem"></i> 联系我们</a></li>
-	  </ul>
-	</div>
-	
+    <div class="collapse navbar-collapse" id="navbar-collapse-1">
+      <ul class="nav navbar-nav navbar-right">
+        <li{% if u == '/' %} class="active"{% endif %}><a href="{{ base }}/">主页</a></li>
+        <li{% if u == '/team/' %} class="active"{% endif %}><a href="{{ base }}/team/">成员</a></li>
+        <li{% if u == '/publications/' %} class="active"{% endif %}><a href="{{ base }}/publications/">发表文章</a></li>
+        <li{% if u == '/activity.html' or u == '/hold.html' or u == '/join.html' %} class="active"{% endif %}><a href="{{ base }}/activity.html">学术活动</a></li>
+        <li{% if u == '/tuanjian.html' %} class="active"{% endif %}><a href="{{ base }}/tuanjian.html">团建活动</a></li>
+        <li{% if u == '/contact/' %} class="active"{% endif %}><a href="{{ base }}/contact/">联系我们</a></li>
+      </ul>
+    </div>
   </div>
-</div>
-
+</nav>

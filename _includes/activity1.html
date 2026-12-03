@@ -1,221 +1,4 @@
-<html lang="zh">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>学术活动介绍</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-      margin: 20px;
-    }
-    .activity-container {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: 30px;
-    }
-    .activity-title {
-      font-size: 1.5em;
-      font-weight: bold;
-      color: #007bff;
-      margin-bottom: 10px;
-    }
-    .activity-photo {
-        float: right;
-        width: 50%; /* 增加图片宽度从40%到50% */
-        max-width: 600px; /* 增加最大宽度 */
-        margin: 0 0 20px 20px; /* 增加间距 */
-        border-radius: 12px;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-        transition: transform 0.3s ease;
-    }
-    .activity-photo:hover {
-        transform: scale(1.02);
-    }
-    .activity-description {
-      font-size: 1em;
-      text-align: center;
-      width: 80%;
-      max-width: 800px;
-      margin-bottom: 20px;
-    }
-    .activity-details {
-      font-size: 0.9em;
-      color: #555;
-      text-align: center;
-    }
-  </style>
-</head>
-<body>
-
-
-<!-- 轮播图样式 -->
-<style>
-    .carousel-container {
-        position: relative;
-        text-align: center;
-        margin: 25px auto;
-        max-width: 1200px; /* 增加最大宽度 */
-        border-radius: 15px;
-        overflow: hidden;
-        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
-    }
-
-    .carousel-container img {
-        width: 100%;
-        height: auto; /* 改为auto，让图片完整显示 */
-        max-height: 600px; /* 设置最大高度 */
-        object-fit: contain; /* 改为contain，完整显示图片 */
-        border-radius: 15px;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    }
-
-    .carousel-btn {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        background-color: rgba(0, 0, 0, 0.6);
-        color: white;
-        border: none;
-        padding: 15px 20px;
-        cursor: pointer;
-        font-size: 28px;
-        border-radius: 50%;
-        width: 50px;
-        height: 50px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: all 0.3s ease;
-    }
-
-    .carousel-btn.left {
-        left: 20px;
-    }
-
-    .carousel-btn.right {
-        right: 20px;
-    }
-
-    .carousel-btn:hover {
-        background-color: rgba(0, 0, 0, 0.8);
-        transform: translateY(-50%) scale(1.1);
-    }
-    
-    /* 手机端自适应优化 */
-    @media (max-width: 768px) {
-        body {
-            margin: 10px;
-        }
-        .activity-container {
-            margin-bottom: 30px;
-            padding: 15px;
-        }
-        .activity-title {
-            font-size: 1.4em;
-            margin-bottom: 12px;
-        }
-        .activity-photo {
-            width: 100%; /* 手机端图片占满宽度 */
-            float: none;
-            margin: 0 0 15px 0;
-            max-width: 100%;
-        }
-        .activity-description {
-            font-size: 1em;
-            line-height: 1.6;
-        }
-        .activity-details {
-            font-size: 0.9em;
-            padding: 12px;
-        }
-        .carousel-container {
-            margin: 20px auto;
-            max-width: 100%;
-        }
-        .carousel-container img {
-            max-height: 400px;
-        }
-        .carousel-btn {
-            width: 40px;
-            height: 40px;
-            font-size: 20px;
-            padding: 10px;
-        }
-        .carousel-btn.left {
-            left: 10px;
-        }
-        .carousel-btn.right {
-            right: 10px;
-        }
-    }
-    
-    @media (max-width: 480px) {
-        .activity-container {
-            padding: 10px;
-            margin-bottom: 25px;
-        }
-        .activity-title {
-            font-size: 1.2em;
-        }
-        .activity-photo {
-            border-radius: 8px;
-        }
-        .carousel-container img {
-            max-height: 300px;
-        }
-        .carousel-btn {
-            width: 35px;
-            height: 35px;
-            font-size: 16px;
-            padding: 8px;
-        }
-        .carousel-btn.left {
-            left: 5px;
-        }
-        .carousel-btn.right {
-            right: 5px;
-        }
-    }
-</style>
-
-<!-- 轮播图逻辑 -->
-<script>
-    const images = [
-        "{{ site.url }}{{ site.baseurl }}/images/xueshupic/2023-11-26.jpg",
-        "{{ site.url }}{{ site.baseurl }}/images/xueshupic/2023-11-26(2).jpg",
-        "{{ site.url }}{{ site.baseurl }}/images/xueshupic/2023-11-26(3).jpg",
-        "{{ site.url }}{{ site.baseurl }}/images/xueshupic/2023-11-26(4).jpg"
-    ];
-
-    let currentIndex = 0; // 当前图片索引
-
-    function changeImage(direction) {
-        currentIndex += direction;
-        
-        // 处理边界情况（循环切换）
-        if (currentIndex < 0) {
-            currentIndex = images.length - 1;
-        } else if (currentIndex >= images.length) {
-            currentIndex = 0;
-        }
-
-        // 更新图片
-        document.getElementById("imageDisplay").src = images[currentIndex];
-    }
-</script>
-
-<div class="section-header">
-  <div class="section-icon">📅</div>
-  <div>
-    <h2 class="section-title">举办学术活动</h2>
-<!--    <p class="section-description"></p>-->
-  </div>
-  
-</div>
-
-
+<h2 class="section-title"><span class="st-idx">01</span>举办学术活动<span class="st-en">Hosted</span><a class="more-link" href="{{ site.url }}{{ site.baseurl }}/hold.html">更多 →</a></h2>
 
 <div class="activity-container">
     <div class="activity-title"><a href="https://www.hfut.edu.cn/info/1127/12854.htm" target="_blank" style="text-decoration: none; color: inherit;">第四届安徽省人工智能学术年会</a></div>
@@ -224,7 +7,7 @@
         <strong>地点：</strong>合肥梅山饭店（合肥市蜀山区梅山路 125 号）<br>
         <strong>主办方：</strong>安徽省人工智能学会,合肥工业大学
     </div>
-    <img class="activity-photo" src="{{ site.url }}{{ site.baseurl }}/images/xueshupic/2026-8-25.png" alt="活动合影">
+    <img class="activity-photo" src="{{ site.url }}{{ site.baseurl }}/images/xueshupic/2026-8-25.png" alt="活动合影" loading="lazy" decoding="async">
     <div class="activity-description">
         第四届安徽省人工智能学术年会由安徽省人工智能学会主办、合肥工业大学承办。会议面向国际学术前沿与国家战略需求，
         聚焦大模型技术、计算机视觉、多模态智能、智能系统、行业人工智能应用等前沿交叉领域，汇聚来自省内外多所重点高校
@@ -232,16 +15,7 @@
         报告内容覆盖通用人工智能、多模态大模型、智能感知与理解、AI 赋能千行百业等前沿方向，全方位展示最新科研成果、
         技术突破与产学研协同创新发展路径。
     </div>
-
 </div>
-
-
-
-
-
-
-
-
 
 <div class="activity-container">
     <div class="activity-title"><a href="https://iai.hfut.edu.cn/info/1028/1162.htm" target="_blank" style="text-decoration: none; color: inherit;">合肥工业大学斛兵学术前沿论坛（第二期）</a></div>
@@ -250,7 +24,7 @@
         <strong>地点：</strong>合肥工业大学(屯溪路校区)学术会议中心二楼小报告厅<br>
         <strong>主办方：</strong>合肥工业大学计算机与信息学院,人工智能创新学院
     </div>
-    <img class="activity-photo" src="{{ site.url }}{{ site.baseurl }}/images/xueshupic/2026-4-27.jpg" alt="活动合影">
+    <img class="activity-photo" src="{{ site.url }}{{ site.baseurl }}/images/xueshupic/2026-4-27.jpg" alt="活动合影" loading="lazy" decoding="async">
     <div class="activity-description">
         合肥工业大学计算机与信息学院、人工智能创新学院联合主办斛兵学术前沿论坛（第二期）。
         会议面向国际学术前沿与国家战略需求，聚焦脑机接口、脑科学、神经工程、医学工程、类脑计算
@@ -259,13 +33,7 @@
         人工智能、脑科学、神经工程、医学工程、类脑计算等领域顶尖学者，报告内容覆盖脑电信号精准解码、
         无创脑机接口关键技术、类脑计算等前沿方向，全方位展示最新科研成果、技术突破与产学研协同发展路径。
     </div>
-
 </div>
-
-
-
-
-
 
 <div class="activity-container">
     <div class="activity-title"><a href="https://mp.weixin.qq.com/s/xrqnGO7RbB1JxA2MUCKriw" target="_blank" style="text-decoration: none; color: inherit;">合肥工业大学斛兵学术前沿论坛（第一期）</a></div>
@@ -274,7 +42,7 @@
         <strong>地点：</strong>合肥工业大学(翡翠湖校区)科教楼B座501报告厅<br>
         <strong>主办方：</strong>合肥工业大学计算机与信息学院,人工智能创新学院
     </div>
-    <img class="activity-photo" src="{{ site.url }}{{ site.baseurl }}/images/xueshupic/2026-4-17.jpg" alt="活动合影">
+    <img class="activity-photo" src="{{ site.url }}{{ site.baseurl }}/images/xueshupic/2026-4-17.jpg" alt="活动合影" loading="lazy" decoding="async">
     <div class="activity-description">
         合肥工业大学计算机与信息学院、人工智能创新学院联合主办斛兵学术前沿论坛（第一期）。
         会议面向国际学术前沿与国家战略需求，聚焦人工智能、高性能计算、生命健康、医疗影像、
@@ -285,7 +53,6 @@
         具身智能、大模型智能体、多模态健康感知、肿瘤诊疗、AI 成像、手术导航、类脑计算等前沿方向，
         全方位展示最新科研成果与产业应用进展。
     </div>
-
 </div>
 <div class="activity-container">
     <div class="activity-title"><a href="https://mp.weixin.qq.com/s/ooL-Cr8vUYBdx5CA-si-WA" target="_blank" style="text-decoration: none; color: inherit;">CSIG2025青年科学家会议</a></div>
@@ -294,14 +61,13 @@
         <strong>地点：</strong>山东省青岛市西海岸新区银沙滩温德姆至尊酒店<br>
         <strong>主办方：</strong>中国图象图形学学会
     </div>
-    <img class="activity-photo" src="{{ site.url }}{{ site.baseurl }}/images/xueshupic/2025-9-20.jpg" alt="活动合影">
+    <img class="activity-photo" src="{{ site.url }}{{ site.baseurl }}/images/xueshupic/2025-9-20.jpg" alt="活动合影" loading="lazy" decoding="async">
     <div class="activity-description">
         中国海洋大学蔡青副教授承办并参与CSIG2025。会议面向国际学术前沿与国家战略需求，聚焦最新前沿技术和热点领域，精彩呈现了4个大会特邀报告，
         30场主题分论坛，4场讲习班，4场学术服务论坛，8场青年学者服务论坛，总计200余场高水平学术报告。这场精彩的学术盛宴吸引了超过
         2000位来自学术界和产业界的专家学者、青年才俊，超过350家单位共同参与。大会分论坛200余场学术报告精彩纷呈，为与会者们呈现了最前沿的科技成果和行业动态。
         资深学者进行评点，与会者们积极参与，讨论氛围热烈。
     </div>
-
 </div>
 <!--<div class="activity-container">
     <div class="activity-title">VALSE Webinar 十周年特别活动</div>
@@ -336,13 +102,6 @@
 
   </div>-->
 
-<div class="row" style="max-width: 800px; margin: auto;">
-    <p style="text-align: center; margin-top: 10px;">
-        <a href="{{ site.url }}{{ site.baseurl }}/hold.html" 
-           style="text-decoration: none; color: #007bff; font-weight: bold;">
-            ...更多
-        </a>
-    </p>
-</div>
+
 
 

@@ -1,0 +1,14 @@
+<ul class="member-grid">
+  {% for member in include.list %}
+  <li class="member">
+    <img src="{{ site.url }}{{ site.baseurl }}/images/{{ include.dir }}/{{ member.photo }}" alt="{{ member.name }}" loading="lazy" decoding="async">
+    <div class="member-text">
+      <h3>{% if member.url %}<a href="{{ member.url }}" target="_blank">{{ member.name }}</a>{% else %}{{ member.name }}{% endif %}</h3>
+      {% if member.info %}<p class="m-info">{{ member.info }}</p>{% endif %}
+      {% if member.info2 %}<p class="m-research">{{ member.info2 | remove: "研究方向：" }}</p>{% endif %}
+      {% if member.pub %}<p class="m-pub">{{ member.pub }}</p>{% endif %}
+      {% if member.work %}<p class="m-work">{{ member.work }}</p>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>

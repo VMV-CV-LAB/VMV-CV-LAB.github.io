@@ -6,9 +6,10 @@ sitemap: false
 permalink: /allnews.html
 ---
 
-# News
+# 实验室动态
 
+<ul class="news-list">
 {% for article in site.data.news %}
-<p>{{ article.date }} <br>
-<em>{{ article.headline }}</em></p>
+<li><time>{{ article.date }}</time><span>{{ article.headline | strip | news_highlight }}</span></li>
 {% endfor %}
+</ul>
