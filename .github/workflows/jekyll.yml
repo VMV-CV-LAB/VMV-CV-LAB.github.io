@@ -7,9 +7,9 @@
 name: Deploy Jekyll site to Pages
 
 on:
-  # Runs on pushes targeting the default branch
+  # Runs on pushes targeting either master (v1) or _ksq_optim_261203 (v2)
   push:
-    branches: ["master"]
+    branches: ["master", "_ksq_optim_261203"]
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -31,27 +31,43 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
-      - name: Checkout
+      - name: Checkout master (v1)
         uses: actions/checkout@v4
+        with:
+          ref: master
+          path: site-v1
+      - name: Checkout _ksq_optim_261203 (v2)
+        uses: actions/checkout@v4
+        with:
+          ref: _ksq_optim_261203
+          path: site-v2
       - name: Setup Ruby
         # https://github.com/ruby/setup-ruby/releases/tag/v1.207.0
         uses: ruby/setup-ruby@4a9ddd6f338a97768b8006bf671dfbad383215f4
         with:
           ruby-version: '3.1' # Not needed with a .ruby-version file
+          working-directory: site-v1
           bundler-cache: true # runs 'bundle install' and caches installed gems automatically
           cache-version: 0 # Increment this number if you need to re-download cached gems
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
-      - name: Build with Jekyll
-        # Outputs to the './_site' directory by default
-        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}" --destination docs
+      - name: Build master (v1) to root
+        working-directory: site-v1
+        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}" --destination ../_site_deploy
+        env:
+          JEKYLL_ENV: production
+      - name: Build _ksq_optim_261203 (v2) to /v2
+        working-directory: site-v2
+        run: |
+          bundle check || bundle install
+          bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}/v2" --destination ../_site_deploy/v2
         env:
           JEKYLL_ENV: production
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./docs
+          path: ./_site_deploy
 
   # Deployment job
   deploy:

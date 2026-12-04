@@ -16,6 +16,31 @@ module Jekyll
     def news_highlight(input)
       input.to_s.gsub(PATTERN) { |m| %(<strong class="hl">#{m.strip}</strong>) }
     end
+
+    # Highlight publication tier / impact factor brackets such as:
+    #   (CCF A 类期刊), [CCF A], [中科院SCI一区Top 期刊, IF=11.041]
+    PUB_BRACKET = /[\(\[（【]\s*((?:CCF\s*[ABC]|中科院|SCI|IF\s*=)[^\)\]）】]*)\s*[\)\]）】]/
+
+    def pub_highlight(input)
+      input.to_s.gsub(PUB_BRACKET) do
+        inner = Regexp.last_match(1)
+        parts = inner.split(/[,，]/).map(&:strip).reject(&:empty?)
+        badges = parts.map do |part|
+          cls =
+            if part =~ /^CCF\s*[ABC]/i
+              'pub-badge is-ccf'
+            elsif part =~ /中科院|SCI/i
+              'pub-badge is-cas'
+            elsif part =~ /^IF\s*=/i
+              'pub-badge is-if'
+            else
+              'pub-badge'
+            end
+          %(<span class="#{cls}">#{part}</span>)
+        end
+        %(<span class="pub-badges">#{badges.join(' ')}</span>)
+      end
+    end
   end
 end
 

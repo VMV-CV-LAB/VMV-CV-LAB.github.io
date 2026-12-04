@@ -14,7 +14,7 @@ layout: default
       </a>
       <div class="pub-body">
         <h3>{% if pub.link.url %}<a href="{{ pub.link.url }}" target="_blank">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h3>
-        <p class="pub-meta">{{ pub.link.display }}</p>
+        <p class="pub-meta">{{ pub.link.display | pub_highlight }}</p>
         {% if pub.pdf or pub.code %}
         <p class="pub-links">
           {% if pub.pdf %}<a href="{{ pub.pdf }}" target="_blank"><i class="fas fa-file-pdf"></i> PDF</a>{% endif %}

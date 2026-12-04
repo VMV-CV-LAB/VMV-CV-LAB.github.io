@@ -3,7 +3,7 @@
   {% if publi.highlight == 1 %}
   <li>
     <span class="pub-title">{% if publi.link.url %}<a href="{{ publi.link.url }}" target="_blank">{{ publi.title }}</a>{% else %}{{ publi.title }}{% endif %}</span>
-    <span class="pub-meta">{{ publi.link.display }}</span>
+    <span class="pub-meta">{{ publi.link.display | pub_highlight }}</span>
   </li>
   {% endif %}
   {% endfor %}
