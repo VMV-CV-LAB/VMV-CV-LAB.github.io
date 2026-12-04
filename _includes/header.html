@@ -22,12 +22,6 @@
         <li{% if u == '/activity.html' or u == '/hold.html' or u == '/join.html' %} class="active"{% endif %}><a href="{{ base }}/activity.html">学术活动</a></li>
         <li{% if u == '/tuanjian.html' %} class="active"{% endif %}><a href="{{ base }}/tuanjian.html">团建活动</a></li>
         <li{% if u == '/contact/' %} class="active"{% endif %}><a href="{{ base }}/contact/">联系我们</a></li>
-        <li class="nav-version-item">
-          <a href="{{ u | replace: 'index.html', '' }}" class="nav-version-toggle is-on" title="切换回旧版" aria-label="切换回旧版">
-            <span class="nvt-track"><span class="nvt-thumb"></span></span>
-            <span class="nvt-label">v2</span>
-          </a>
-        </li>
       </ul>
     </div>
   </div>

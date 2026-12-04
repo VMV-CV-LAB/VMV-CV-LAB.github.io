@@ -199,60 +199,6 @@ img.img-error { background: $bg-alt; color: $muted; }
     border-bottom-color: $cyan;
   }
 
-  .navbar-nav > li.nav-version-item {
-    display: flex;
-    align-items: center;
-    height: $nav-h;
-    margin-left: 12px;
-  }
-  .navbar-nav > li > a.nav-version-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 6px;
-    line-height: 1;
-    font-family: $mono;
-    font-size: 11px;
-    color: rgba(255, 255, 255, .45);
-    border-bottom: 0;
-    background: transparent;
-    opacity: .65;
-    transition: opacity .15s ease, color .15s ease;
-    &:hover, &:focus {
-      color: rgba(255, 255, 255, .9);
-      background: transparent;
-      opacity: 1;
-      text-decoration: none;
-    }
-    .nvt-track {
-      position: relative;
-      display: inline-block;
-      width: 26px;
-      height: 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, .18);
-      border: 1px solid rgba(255, 255, 255, .28);
-    }
-    .nvt-thumb {
-      position: absolute;
-      top: 1px;
-      left: 1px;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, .75);
-      transition: transform .15s ease;
-    }
-    &.is-on .nvt-track {
-      background: rgba(50, 161, 233, .35);
-      border-color: rgba(50, 161, 233, .6);
-    }
-    &.is-on .nvt-thumb {
-      transform: translateX(12px);
-      background: #9ad4f8;
-    }
-  }
-
   .navbar-toggle {
     margin-top: 11px;
     border-color: rgba(255, 255, 255, .5);
@@ -265,8 +211,6 @@ img.img-error { background: $bg-alt; color: $muted; }
     .navbar-nav { margin: 0 -15px; }
     .navbar-nav > li > a { line-height: 44px; border-bottom: 0; }
     .navbar-nav > .active > a { background: rgba(255, 255, 255, .12); }
-    .navbar-nav > li.nav-version-item { height: auto; margin: 4px 14px 10px; }
-    .navbar-nav > li > a.nav-version-toggle { line-height: 1; padding: 6px 0; }
   }
 }
 
@@ -291,6 +235,8 @@ img.img-error { background: $bg-alt; color: $muted; }
   img { height: 36px; width: auto; }
 }
 .footer-credit { margin: 0; font-size: 12px; color: $muted; }
+.footer-sep { margin: 0 4px; opacity: .5; }
+.version-switch { color: $muted; &:hover { color: $brand; } }
 
 /* ---- Home ---------------------------------------------------------------- */
 
