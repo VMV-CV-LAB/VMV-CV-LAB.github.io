@@ -24,9 +24,40 @@
 		<li><a href="{{ site.url }}{{ site.baseurl }}/activity" class="nav-link"><i class="fas fa-flask" style="font-size: 2.5rem"></i> 学术活动</a></li>
 		<li><a href="{{ site.url }}{{ site.baseurl }}/tuanjian" class="nav-link"><i class="fas fa-calendar-alt" style="font-size: 2.5rem"></i> 团建活动</a></li>
 		<li><a href="{{ site.url }}{{ site.baseurl }}/contact" class="nav-link"><i class="fas fa-envelope" style="font-size: 2.5rem"></i> 联系我们</a></li>
+		<li class="nav-v2-item"><a href="{{ site.url }}{{ site.baseurl }}/v2{{ page.url | replace: 'index.html', '' }}" class="nav-link nav-v2-btn" title="切换到新版界面">✨ 体验新版</a></li>
 	  </ul>
 	</div>
 	
   </div>
 </div>
+<style>
+  .navbar-default .navbar-nav > li.nav-v2-item {
+    display: flex;
+    align-items: center;
+  }
+  .navbar-default .navbar-nav > li > a.nav-v2-btn {
+    height: auto !important;
+    padding: 8px 16px !important;
+    margin-left: 8px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #32a1e9, #1571ba) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    line-height: 1.4 !important;
+  }
+  .navbar-default .navbar-nav > li > a.nav-v2-btn:hover,
+  .navbar-default .navbar-nav > li > a.nav-v2-btn:focus {
+    background: #32a1e9 !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+  }
+  @media (max-width: 768px) {
+    .navbar-default .navbar-nav > li > a.nav-v2-btn {
+      margin-left: 0;
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>
 
