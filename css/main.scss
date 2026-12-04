@@ -750,15 +750,22 @@ img.img-error { background: $bg-alt; color: $muted; }
 /* ---- Responsive ---------------------------------------------------------- */
 
 @media (max-width: 991px) {
-  .home-hero, .home-lists { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .home-hero { padding-top: 20px; padding-bottom: 24px; }
+  .home-hero, .home-lists { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .home-hero { padding-top: 36px; padding-bottom: 28px; }
   .research-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .features { grid-template-columns: minmax(0, 1fr); gap: 10px; }
 }
 
 @media (max-width: 767px) {
-  .wrap { padding: 0 16px; }
-  .page { padding-top: 20px; }
+  .wrap { padding: 0 18px; }
+  .home-hero { padding-top: 36px; padding-bottom: 28px; gap: 22px; }
+  .intro-title { font-size: 22px; margin-bottom: 14px; }
+  .intro-title::after { margin-top: 10px; }
+  .intro-text { font-size: 14px; line-height: 1.75; }
+  .intro-contact-row { margin-top: 12px; padding: 12px 14px; }
+  .page-band { padding: 30px 0 22px; h1 { font-size: 22px; } }
+  .page { padding-top: 24px; }
+  .section { margin-top: 28px; }
   .research-grid { grid-template-columns: minmax(0, 1fr); }
   .news-list li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .news-list time { justify-self: start; padding: 2px 10px; }
