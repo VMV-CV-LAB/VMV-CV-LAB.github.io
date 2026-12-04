@@ -24,69 +24,9 @@
 		<li><a href="{{ site.url }}{{ site.baseurl }}/activity" class="nav-link"><i class="fas fa-flask" style="font-size: 2.5rem"></i> 学术活动</a></li>
 		<li><a href="{{ site.url }}{{ site.baseurl }}/tuanjian" class="nav-link"><i class="fas fa-calendar-alt" style="font-size: 2.5rem"></i> 团建活动</a></li>
 		<li><a href="{{ site.url }}{{ site.baseurl }}/contact" class="nav-link"><i class="fas fa-envelope" style="font-size: 2.5rem"></i> 联系我们</a></li>
-		<li class="nav-v2-item">
-			<a href="{{ site.url }}{{ site.baseurl }}/v2{{ page.url | replace: 'index.html', '' }}" class="nav-v2-toggle" title="切换到新版" aria-label="切换到新版">
-				<span class="nvt-track"><span class="nvt-thumb"></span></span>
-				<span class="nvt-label">v2</span>
-			</a>
-		</li>
 	  </ul>
 	</div>
 	
   </div>
 </div>
-<style>
-  .navbar-default .navbar-nav > li.nav-v2-item {
-    display: flex;
-    align-items: center;
-  }
-  .navbar-default .navbar-nav > li > a.nav-v2-toggle {
-    display: inline-flex !important;
-    align-items: center;
-    gap: 6px;
-    height: auto !important;
-    padding: 6px 8px !important;
-    margin-left: 8px;
-    background: transparent !important;
-    color: rgba(255, 255, 255, 0.48) !important;
-    font-family: monospace;
-    font-size: 12px !important;
-    font-weight: 400 !important;
-    line-height: 1 !important;
-    opacity: 0.65;
-    transition: opacity 0.15s ease, color 0.15s ease;
-  }
-  .navbar-default .navbar-nav > li > a.nav-v2-toggle:hover,
-  .navbar-default .navbar-nav > li > a.nav-v2-toggle:focus {
-    background: transparent !important;
-    color: rgba(255, 255, 255, 0.92) !important;
-    opacity: 1;
-    transform: none !important;
-    text-decoration: none;
-  }
-  .nav-v2-toggle .nvt-track {
-    position: relative;
-    display: inline-block;
-    width: 26px;
-    height: 14px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.18);
-    border: 1px solid rgba(255, 255, 255, 0.32);
-  }
-  .nav-v2-toggle .nvt-thumb {
-    position: absolute;
-    top: 1px;
-    left: 1px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.72);
-  }
-  @media (max-width: 768px) {
-    .navbar-default .navbar-nav > li > a.nav-v2-toggle {
-      margin-left: 0;
-      padding: 8px 12px !important;
-    }
-  }
-</style>
 
