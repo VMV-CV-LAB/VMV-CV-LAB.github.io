@@ -203,21 +203,53 @@ img.img-error { background: $bg-alt; color: $muted; }
     display: flex;
     align-items: center;
     height: $nav-h;
-    margin-left: 10px;
+    margin-left: 12px;
   }
-  .navbar-nav > li > a.nav-version-btn {
-    padding: 5px 12px;
-    line-height: 1.4;
-    font-size: 13px;
-    font-weight: 600;
-    color: #7cc7f5;
-    border: 1px solid rgba(50, 161, 233, .6);
-    border-radius: 999px;
-    background: rgba(50, 161, 233, .1);
+  .navbar-nav > li > a.nav-version-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px;
+    line-height: 1;
+    font-family: $mono;
+    font-size: 11px;
+    color: rgba(255, 255, 255, .45);
+    border-bottom: 0;
+    background: transparent;
+    opacity: .65;
+    transition: opacity .15s ease, color .15s ease;
     &:hover, &:focus {
-      color: #fff;
-      background: $cyan;
-      border-color: $cyan;
+      color: rgba(255, 255, 255, .9);
+      background: transparent;
+      opacity: 1;
+      text-decoration: none;
+    }
+    .nvt-track {
+      position: relative;
+      display: inline-block;
+      width: 26px;
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .18);
+      border: 1px solid rgba(255, 255, 255, .28);
+    }
+    .nvt-thumb {
+      position: absolute;
+      top: 1px;
+      left: 1px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .75);
+      transition: transform .15s ease;
+    }
+    &.is-on .nvt-track {
+      background: rgba(50, 161, 233, .35);
+      border-color: rgba(50, 161, 233, .6);
+    }
+    &.is-on .nvt-thumb {
+      transform: translateX(12px);
+      background: #9ad4f8;
     }
   }
 
@@ -233,8 +265,8 @@ img.img-error { background: $bg-alt; color: $muted; }
     .navbar-nav { margin: 0 -15px; }
     .navbar-nav > li > a { line-height: 44px; border-bottom: 0; }
     .navbar-nav > .active > a { background: rgba(255, 255, 255, .12); }
-    .navbar-nav > li.nav-version-item { height: auto; margin: 8px 14px 12px; }
-    .navbar-nav > li > a.nav-version-btn { line-height: 1.4; padding: 6px 14px; }
+    .navbar-nav > li.nav-version-item { height: auto; margin: 4px 14px 10px; }
+    .navbar-nav > li > a.nav-version-toggle { line-height: 1; padding: 6px 0; }
   }
 }
 
